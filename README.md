@@ -302,6 +302,9 @@ The same server and skill, installable from the registry your client already rea
   [Startup Fame](https://startupfa.me/s/shapelessai.com-592),
   [Saaspa.ge](https://www.saaspa.ge/product/cmul6h90e0004l604ffmy6zwp)
 - Company: [The Org](https://theorg.com/org/shapelessai)
+- Social: [Mastodon](https://mastodon.social/@shapelessai) (`@shapelessai@mastodon.social`);
+  [an example post](https://mastodon.social/@shapelessai/117675910459595578) published from ShapelessAI;
+  Mastodon shows the app it came from under each post
 
 ## The API
 
