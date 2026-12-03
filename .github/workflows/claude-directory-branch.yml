@@ -1,0 +1,37 @@
+# The Claude directory reads plugins/shapeless-social from the branch claude-directory, not
+# from main. The directory treats every new commit on the branch it tracks as a new plugin
+# version and leaves a waiting publish request on the older one, so on main a README or
+# dependency commit orphaned our request three times in November 2026. This branch gets a
+# commit only when the plugin itself changes, and holds only the plugin folder: a commit
+# that carried .github/workflows could not be written by the job token.
+name: claude-directory branch
+
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/shapeless-social/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: claude-directory
+
+jobs:
+  advance:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Commit the plugin folder of this commit onto claude-directory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          R="repos/$GITHUB_REPOSITORY"
+          plugin=$(gh api "$R/contents/plugins?ref=$GITHUB_SHA" -q '.[] | select(.name == "shapeless-social") | .sha')
+          tree() { jq -n --arg p "$1" --arg s "$2" '{tree: [{path: $p, mode: "040000", type: "tree", sha: $s}]}' | gh api "$R/git/trees" --input - -q .sha; }
+          root=$(tree plugins "$(tree shapeless-social "$plugin")")
+          tip=$(gh api "$R/git/ref/heads/claude-directory" -q .object.sha)
+          if [ "$(gh api "$R/git/commits/$tip" -q .tree.sha)" = "$root" ]; then echo "claude-directory already holds this plugin"; exit 0; fi
+          commit=$(jq -n --arg m "shapeless-social as of ${GITHUB_SHA:0:7}" --arg t "$root" --arg p "$tip" '{message: $m, tree: $t, parents: [$p]}' | gh api "$R/git/commits" --input - -q .sha)
+          gh api -X PATCH "$R/git/refs/heads/claude-directory" -f sha="$commit" -q .object.sha
