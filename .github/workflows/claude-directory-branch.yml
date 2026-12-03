@@ -1,0 +1,24 @@
+# The Claude directory reads plugins/shapeless-social from the branch claude-directory, not
+# from main. The directory treats every new commit on the branch it tracks as a new plugin
+# version and drops a waiting publish request onto the older one, so on main a README or
+# dependency commit orphaned our request three times in November 2026. This branch moves only
+# when the plugin itself changes.
+name: claude-directory branch
+
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/shapeless-social/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  advance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Point claude-directory at this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PATCH "repos/${{ github.repository }}/git/refs/heads/claude-directory" -f sha="${{ github.sha }}" -q .object.sha
