@@ -25,7 +25,7 @@
     "com.openai": {
       "interface": {
         "displayName": "ShapelessAI for Social Media",
-        "shortDescription": "Social media: post to LinkedIn, X and more",
+        "shortDescription": "Post to LinkedIn, X and more",
         "longDescription": "ShapelessAI drives your social accounts from ChatGPT. Connect LinkedIn, X, Instagram, TikTok, YouTube, Facebook, Threads, Bluesky, Mastodon, Discord, Slack, a WordPress blog or another network once in ShapelessAI, then ask in plain words: research a topic, draft a post, render a carousel or clip, schedule it, publish it. Every publish needs your approval. Runs on your own ShapelessAI account.",
         "developerName": "ShapelessAI",
         "category": "Productivity",
