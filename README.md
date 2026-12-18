@@ -150,7 +150,8 @@ shapeless connections
 ## MCP server
 
 The hosted server is **`https://shapelessai.com/mcp`**. Add that URL to any host that speaks
-remote MCP - Claude (Settings -> Connectors -> Add custom connector), ChatGPT (Developer mode),
+remote MCP - Claude (Customize -> Connectors -> + Add -> Add custom connector), ChatGPT (add
+[the ShapelessAI plugin](https://chatgpt.com/plugins/plugin_asdk_app_6aa791a8667c8191a6087d1aeb462f9e)),
 Claude Code, Cursor, Codex, VS Code, Gemini CLI - and it opens a ShapelessAI tab to sign in and
 allow. OAuth, no key. The steps for each host, in the vendor's words, are at
 [shapelessai.com/connect](https://shapelessai.com/connect).
@@ -184,7 +185,7 @@ it needs.
 
 Beyond the account tools, every tool our own studio agent holds is its own MCP tool too:
 `generate_image`, `generate_footage`, `edit_footage`, `render_carousel`, `speak`,
-`caption_file`, `web_search`, `x_pulse` and the rest. Each answers the files it made as media keys
+`caption_file`, `web_search`, `current_pulse` and the rest. Each answers the files it made as media keys
 you can publish with `posts_create`. The table with what each one costs is at
 [shapelessai.com/docs/mcp](https://shapelessai.com/docs/mcp#studio-tools); `tools_list` reads it
 live.
