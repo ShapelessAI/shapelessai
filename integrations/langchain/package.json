@@ -1,0 +1,31 @@
+{
+  "name": "langchain-shapelessai",
+  "version": "0.1.0",
+  "description": "ShapelessAI toolkit for LangChain.js: list connected social accounts, schedule or publish posts, read post status.",
+  "license": "MIT",
+  "author": "ShapelessAI <hello@shapelessai.com> (https://shapelessai.com)",
+  "homepage": "https://shapelessai.com/docs/langchain",
+  "repository": { "type": "git", "url": "git+https://github.com/ShapelessAI/shapelessai.git", "directory": "integrations/langchain" },
+  "bugs": "https://github.com/ShapelessAI/shapelessai/issues",
+  "keywords": ["langchain", "langgraph", "tools", "toolkit", "social-media", "scheduler", "shapelessai", "agents"],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": { "@langchain/core": "^1.5.5" },
+  "dependencies": { "zod": "^4.6.7" },
+  "devDependencies": {
+    "@langchain/core": "^1.5.6",
+    "@langchain/langgraph": "^1.4.18",
+    "@types/node": "^22",
+    "langchain": "^1.6.12",
+    "typescript": "^5.9.0"
+  }
+}
