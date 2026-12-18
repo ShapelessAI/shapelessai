@@ -252,6 +252,13 @@ power from a repository URL**, then paste
 ([Kiro docs](https://kiro.dev/docs/powers/installation/)). Kiro manages the hosted MCP server inside the
 power, so nothing goes into `~/.kiro/settings/mcp.json`.
 
+Kimi Code reads `kimi.plugin.json` at the root ([Kimi docs](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins)).
+Inside Kimi Code, then sign in with `/mcp`:
+
+```
+/plugins install https://github.com/ShapelessAI/shapelessai/tree/main
+```
+
 ## Claude Code plugin
 
 This repo is also a plugin marketplace. The `shapeless` plugin wires up the hosted MCP server and
