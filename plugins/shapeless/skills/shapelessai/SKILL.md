@@ -55,6 +55,10 @@ Every other host (Hermes, Cursor, Gemini CLI, ChatGPT, Claude, Grok, Perplexity)
 <https://shapelessai.com/connect>. Tell the user which command you ran and that one sign-in is
 theirs to do; the tools appear once the host reloads its servers (the next turn or session).
 
+Then `connections_list`: the accounts you can post to. None on the network the user wants? It
+carries one `connect` link per missing platform. Hand the user that link, never a settings page,
+and never ask for a key in the chat. A link expires: `connections_link` makes a fresh one.
+
 ## The shape of the work
 
 - **Jobs** are durable server-side runs: `jobs_create` with a goal ("draft three posts about the
@@ -104,24 +108,29 @@ theirs to do; the tools appear once the host reloads its servers (the next turn 
   names the rule, never at publish time. The CLI equivalent is
   `shapeless posts create --to <id> --text "..." [--at <ISO> | --queue] [--media k1,k2]
   [--title "..."] [--settings '{json}'] [--first-comment "..."]`.
-- **The Free plan posts ten a day on the rail**, counted on the UTC day each post goes out on -
-  so a week planned ahead is ten a day, not ten in total, and approving a proposal counts the
-  same as creating one. A post that failed keeps its slot: retry it with `posts_publish` on the
-  same id, which takes no new slot, never by creating it again. The eleventh answers
+- **The Free plan posts ten a day and sixty a month on the rail**, counted on the UTC day and
+  month each post goes out in - so a week planned ahead is ten a day, not ten in total, and
+  approving a proposal counts the same as creating one. Before planning more than a week on Free,
+  count against the sixty: two a day fills the month. A post that failed keeps its slot: retry it
+  with `posts_publish` on the same id, which takes no new slot, never by creating it again. The
+  eleventh in a day answers
   `402 {code: "free_daily_cap", limit, day, resetsAt}` naming the day that is full: move the post
-  to a day with room, or tell the user their account is on Free.
+  to a day with room, or tell the user their account is on Free. The sixty-first in a month answers
+  `402 {code: "free_monthly_cap", limit, used, month, resetsAt}`: another day that month will not
+  help, so schedule it for the next month or hand over the checkout link. A post already scheduled
+  still goes out.
   **X is the exception**, because X bills per post: Free posts to X once a day (a first comment
   counts) and never with a link, in the post or its first comment. A second X post that day answers
   `402 free_x_daily_cap`, a link answers `402 free_x_link`; take the link out or move the post to
-  the next day. The Scheduler plan lifts the daily cap and carries 150 X posts a month (a post with
-  a link counts as 10, `402 x_monthly_cap` when they run out); the agent plans (Spark, Growth,
+  the next day. The Scheduler plan lifts the daily and monthly caps and carries 150 X posts a
+  month (a post with a link counts as 10, `402 x_monthly_cap` when they run out); the agent plans (Spark, Growth,
   Studio) have no cap at all. Every 402 carries `resetsAt` and a checkout link for the human.
   Composing, scheduling and publishing never spend credits; Free also carries 125 credits a month
   for the generative work.
 - **Studio tools** are the studio agent's own tools, each its own MCP tool under the same name,
   for one direct step when a whole job is more than you need: `generate_image`,
   `generate_footage`, `edit_footage`, `render_carousel`, `render_thumbnail`, `speak`,
-  `caption_file`, `web_search`, `read_page`, `screenshot_page`, `x_pulse`, `news_search` and
+  `caption_file`, `web_search`, `read_page`, `screenshot_page`, `current_pulse`, `news_search` and
   more (`tools_list` reads the catalog live, with prices). Each takes the `write` scope and
   answers `{tool, output, media: [{key, url}], chargedUsd}`; put a `media` key in
   `posts_create`'s `mediaKeys` to publish it. One with a price spends credit, so confirm first.

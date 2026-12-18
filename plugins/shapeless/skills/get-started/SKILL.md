@@ -19,4 +19,4 @@ them to a first post now, in this conversation.
    wait as proposals for `posts_approve`). Call `posts_create` only after they say go: it puts the
    post on their real account, now or at `scheduledAt`.
 
-Scheduling their own posts is free on every plan, within its daily limit. Media tools spend credits at the cost each states.
+Scheduling their own posts is free on every plan (the Free plan: 10 posts a day and 60 a month). Media tools spend credits at the cost each states.
