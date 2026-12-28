@@ -12,7 +12,8 @@ The directory edition of ShapelessAI: drive a ShapelessAI account from Claude.
   with OAuth on first use; no API key.
 - The `get-started` skill, which takes a new account from install to its first drafted post.
 
-A post waits for your approval unless you ask to publish it now. Scheduling your own posts is free
+Claude shows you the post first and publishes or schedules it when you say so. What a job drafts
+waits for your approval. Scheduling your own posts is free
 on every plan, within its daily limit; research tools spend credits at the cost each one states
 (https://shapelessai.com/pricing).
 
