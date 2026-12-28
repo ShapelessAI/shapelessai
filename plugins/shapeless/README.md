@@ -2,7 +2,8 @@
 
 An AI social media team your agent can call. Connect your accounts once, then ask in plain words:
 research a topic, draft a post in your voice, render a carousel or a short video, schedule it,
-publish it. Nothing goes out without your approval.
+publish it. What a job drafts waits for your approval; a post you ask to publish, schedule or queue
+goes out without that step.
 
 - **Networks**: LinkedIn (profile and page), X, Instagram, TikTok, YouTube, Facebook pages,
   Threads, Bluesky, Mastodon, Discord, Slack, Lemmy, Nostr and Whop, plus long-form on Tumblr,
