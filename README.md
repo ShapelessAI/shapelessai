@@ -179,9 +179,10 @@ The hosted server reads no disk, so a large local video or audio file (up to 2GB
 The same tools (`posts_create`, `jobs_create`, `posts_approve`, `brain_write`, ...) also run locally:
 `shapeless mcp` speaks MCP on stdio with the API key from `shapeless login`, and adds the tools
 that read your disk (`assets_upload`, `brain_import`, and `files` on a job message). Every tool
-carries a title and annotations - read-only tools run freely, anything that publishes, spends or
-overwrites is flagged destructive so a host asks you first - and each description names the scope
-it needs.
+carries a title and the standard MCP annotations: read-only, or destructive for anything that
+publishes, spends or overwrites, so your host can ask you first. Whether it asks is up to the host
+and its settings. `posts_create` has no approval step after it: it publishes, schedules or queues at
+once. Each description names the scope it needs.
 
 Beyond the account tools, every tool our own studio agent holds is its own MCP tool too:
 `generate_image`, `generate_footage`, `edit_footage`, `render_carousel`, `speak`,
